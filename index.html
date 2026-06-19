@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>😂 You Got Pranked 😂</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+overflow:hidden;
+}
+
+body{
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+text-align:center;
+transition:.1s;
+}
+
+h1{
+font-size:45px;
+z-index:2;
+position:absolute;
+animation:zoom .5s infinite alternate;
+text-shadow:0 0 20px white;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.15);}
+}
+
+#dvd{
+position:absolute;
+width:180px;
+left:100px;
+top:100px;
+}
+
+.shake{
+animation:shake .08s infinite;
+}
+
+@keyframes shake{
+0%{transform:translate(3px,3px);}
+25%{transform:translate(-3px,-3px);}
+50%{transform:translate(3px,-3px);}
+75%{transform:translate(-3px,3px);}
+100%{transform:translate(3px,3px);}
+}
+</style>
+</head>
+<body class="shake">
+
+<h1 id="text">😂 YOU GOT PRANKED 😂</h1>
+
+<img id="dvd"
+src="https://upload.wikimedia.org/wikipedia/commons/9/9a/DVD_logo.svg">
+
+<audio id="music" loop>
+<source src="https://www.soundsnap.com/mf_sex_wav">
+</audio>
+
+<script>
+const audio=document.getElementById("music");
+audio.volume=1;
+
+function playMusic(){
+audio.play().catch(()=>{});
+}
+
+document.body.onclick=playMusic;
+
+const colors=[
+"red","blue","green","purple","orange",
+"yellow","pink","cyan","lime","white"
+];
+
+setInterval(()=>{
+document.body.style.background=
+colors[Math.floor(Math.random()*colors.length)];
+},100);
+
+const texts=[
+"😂 YOU GOT PRANKED 😂",
+"daddy demon fvcking with ya device 😂🙌",
+"are you in trouble?😂",
+"RUN!!",
+"TOO LATE 😂",
+"VOLUME UP 🔊",
+"HAHAHAHA 😂",
+"WHO CLICKED THIS?",
+"CAUGHT YOU!"
+];
+
+setInterval(()=>{
+document.getElementById("text").innerText=
+texts[Math.floor(Math.random()*texts.length)];
+},700);
+
+let x=100,y=100;
+let dx=5,dy=5;
+const dvd=document.getElementById("dvd");
+
+setInterval(()=>{
+x+=dx;
+y+=dy;
+
+if(x+180>window.innerWidth||x<0)dx=-dx;
+if(y+80>window.innerHeight||y<0)dy=-dy;
+
+dvd.style.left=x+"px";
+dvd.style.top=y+"px";
+},10);
+
+window.onload=playMusic;
+</script>
+
+</body>
+</html>
